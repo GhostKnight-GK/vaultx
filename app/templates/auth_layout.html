@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import brand %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block body %}
+<main id="main" class="auth-card">
+  {{ brand(url_for('main.index')) }}
+  {% include "_flashes.html" %}
+  {% block form %}{% endblock %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>{% endblock %}

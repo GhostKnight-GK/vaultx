@@ -1,0 +1,8 @@
+{% extends "auth_layout.html" %}
+{% block title %}{{ title }} — VaultX{% endblock %}
+{% block form %}
+<p class="mono hint">Error {{ code }}</p>
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+<p><a class="btn" href="/">Go to the start page</a></p>
+{% endblock %}

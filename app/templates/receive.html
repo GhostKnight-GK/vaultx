@@ -1,0 +1,20 @@
+{% extends "auth_layout.html" %}
+{% block title %}A file for you — VaultX{% endblock %}
+{% block description %}Someone sent you an end-to-end encrypted file with VaultX.{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><meta name="csrf-token" content="{{ csrf_token() }}">{% endblock %}
+{% block form %}
+<div id="receive" data-share="{{ share_id }}">
+  <h1 id="title" class="breakable">Checking the link…</h1>
+  <p id="note" role="status"></p>
+  <noscript><p class="notice error">JavaScript is needed to decrypt the file.</p></noscript>
+  <form id="open-form" hidden>
+    <div class="field" id="pass-field" hidden><label for="passphrase">Passphrase</label>
+      <input id="passphrase" type="password" autocomplete="off"></div>
+    <button type="submit" class="btn large block">Download file</button>
+  </form>
+  <p class="hint" id="facts"></p>
+  <p class="hint">Only open files from people you trust. VaultX cannot see inside them, so it cannot scan them.</p>
+</div>
+<p class="alt"><a href="{{ url_for('main.index') }}">What is VaultX?</a></p>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/receive.js') }}"></script>{% endblock %}

@@ -1,0 +1,5 @@
+<div class="flashes" aria-live="polite">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+  <div class="notice {{ category }}">{{ message }}</div>
+  {% endfor %}
+</div>

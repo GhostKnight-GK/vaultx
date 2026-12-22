@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: vaultx
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT --threads=8 --call app:create_app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGO_URI
+        sync: false   # paste your MongoDB Atlas connection string
+      - key: APP_BASE_URL
+        sync: false   # https://<your-service>.onrender.com
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"

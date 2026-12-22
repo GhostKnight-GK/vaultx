@@ -1,0 +1,10 @@
+.env
+.venv/
+instance/
+storage/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+_v1_backup/
+LOGIN.txt

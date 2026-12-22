@@ -1,0 +1,17 @@
+{% extends "auth_layout.html" %}
+{% from "_macros.html" import errors_box, password_field %}
+{% block title %}Log in — VaultX{% endblock %}
+{% block description %}Log in to your VaultX account.{% endblock %}
+{% block form %}
+<h1>Log in</h1>
+{{ errors_box(errors) }}
+<form method="post" action="{{ url_for('auth.login') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><label for="identifier">Email or username</label>
+    <input id="identifier" name="identifier" value="{{ identifier }}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+  {{ password_field("password", "Password", "current-password") }}
+  <button class="btn large block">Log in</button>
+</form>
+<p class="alt"><a href="{{ url_for('recovery.recover_account') }}">Forgot your password?</a></p>
+<p class="alt">New here? <a href="{{ url_for('auth.signup') }}">Create account</a></p>
+{% endblock %}

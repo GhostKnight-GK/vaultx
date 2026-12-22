@@ -1,0 +1,23 @@
+{% extends "auth_layout.html" %}
+{% from "_macros.html" import errors_box, password_field %}
+{% block title %}Create account — VaultX{% endblock %}
+{% block description %}Create a VaultX account to send files end-to-end encrypted.{% endblock %}
+{% block form %}
+<h1>Create your account</h1>
+{{ errors_box(errors) }}
+<form method="post" action="{{ url_for('auth.signup') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><label for="full_name">Full name</label>
+    <input id="full_name" name="full_name" value="{{ values.full_name }}" autocomplete="name" minlength="2" maxlength="80" required></div>
+  <div class="field"><label for="email">Email address</label>
+    <input id="email" name="email" type="email" value="{{ values.email }}" autocomplete="email" maxlength="254" required></div>
+  <div class="field"><label for="username">Username</label>
+    <input id="username" name="username" value="{{ values.username }}" autocomplete="username" minlength="3" maxlength="30" autocapitalize="none" spellcheck="false" required></div>
+  {{ password_field("password", "Password", "new-password", "At least 10 characters, with letters and numbers.") }}
+  <meter id="strength" min="0" max="4" low="2" high="3" optimum="4" value="0" aria-label="Password strength"></meter>
+  {{ password_field("confirm_password", "Confirm password", "new-password") }}
+  <p class="hint" id="match" aria-live="polite"></p>
+  <button class="btn large block">Create account</button>
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "app_shell.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Send a file — VaultX{% endblock %}
+{% block head %}<meta name="csrf-token" content="{{ csrf_token() }}">{% endblock %}
+{% block heading %}Send a file{% endblock %}
+{% block content %}
+<noscript><p class="notice error">JavaScript is needed: files are encrypted in your browser.</p></noscript>
+<section aria-label="New link">
+  <form id="send-form" data-user="{{ g.user._id }}" data-max="{{ max_file_bytes }}">
+    <div class="dropzone">
+      {{ icon("upload") }}
+      <div>
+        <label for="file"><strong>Choose a file</strong> or drop it here</label>
+        <p class="hint">Up to {{ max_file_bytes|size }}. It is locked on this device before it leaves.</p>
+        <input id="file" type="file" required>
+        <p class="hint breakable" id="chosen" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="expires">Link expires after</label>
+        <select id="expires"><option value="1h">1 hour</option><option value="1d" selected>1 day</option><option value="7d">7 days</option></select></div>
+      <div class="field"><label for="max_downloads">Downloads allowed</label>
+        <select id="max_downloads"><option value="1">1 (burn after reading)</option><option value="5" selected>5</option><option value="20">20</option></select></div>
+      <div class="field"><label for="passphrase">Passphrase (optional)</label>
+        <input id="passphrase" type="password" autocomplete="new-password" maxlength="128"></div>
+    </div>
+    <button type="submit" class="btn large">{{ icon("lock") }}Encrypt and create link</button>
+    <progress max="100" value="0" aria-label="Upload progress" hidden></progress>
+    <p id="send-status" role="status"></p>
+  </form>
+  <div id="result" class="result" hidden>
+    <label for="link">Your secure link</label>
+    <div class="with-button"><input id="link" class="mono" readonly><button type="button" class="btn" id="copy-new">Copy link</button></div>
+    <p class="hint">The key is the part after #. It is saved only in this browser; the server never receives it.</p>
+  </div>
+</section>
+<section aria-labelledby="links-title">
+  <div class="section-head">
+    <h2 id="links-title">Your links</h2>
+    <span id="connection" class="live">Connecting…</span>
+  </div>
+  <p class="hint" id="space"></p>
+  <ul id="live" class="feed" aria-live="polite"></ul>
+  <ul id="links" class="links"></ul>
+  <p class="empty" id="empty" hidden>No links yet. Send your first file above.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/send.js') }}"></script>{% endblock %}

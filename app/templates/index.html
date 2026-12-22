@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, brand %}
+{% block title %}VaultX — Send files only the recipient can open{% endblock %}
+{% block head %}<link rel="canonical" href="{{ config.APP_BASE_URL }}/">{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="wrap">
+    {{ brand(url_for('main.index')) }}
+    <button class="btn quiet nav-toggle" type="button" data-toggle="site-nav" aria-expanded="false" aria-controls="site-nav">{{ icon("menu") }}<span class="sr-only">Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#about">About</a><a href="#how">How it works</a><a href="#security">Security</a>
+      {% if session.user_id %}
+      <a class="btn" href="{{ url_for('dashboard.home') }}">Send a file</a>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}">Log in</a>
+      <a class="btn" href="{{ url_for('auth.signup') }}">Create account</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+  {% include "_flashes.html" %}
+  <section class="hero wrap">
+    <div>
+      <h1>Send a file that only the person you choose can open.</h1>
+      <p class="lead">VaultX locks the file inside your browser before it leaves your device. Share one link, set when it dies, and watch live as it is opened.</p>
+      <div class="actions">
+        <a class="btn large" href="{{ url_for('auth.signup') }}">Create account</a>
+        <a class="btn large quiet" href="{{ url_for('auth.login') }}">Log in</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <div class="specimen-head">
+        <span class="mono">tax-return.pdf</span>
+        <button type="button" class="btn quiet small" id="view-toggle" aria-pressed="false">Show what the recipient sees</button>
+      </div>
+      <pre class="mono cipher" data-view="stored">9f3a c1e0 7b54 d2a8 11fe 60c9 a47d 05b2
+e8d1 2c6f 93ab 4470 bd15 f8c3 6a9e 21d7
+5c02 e4b9 78fd 3a16 c5e1 0f8a d263 b94c
+7a1d 86f0 29c5 eb37 40da 9b62 1ce8 a573
+d4f6 0b29 c87a 51e3 fa04 3d9b 6e12 85c7
+2bb8 a6d5 1f43 90ec 7c31 e259 48af b06d</pre>
+      <pre class="mono cipher plain" data-view="original" hidden>Annual tax return
+Prepared for: A. Sample
+
+Total income          48,200
+Allowable deductions   6,150
+Taxable income        42,050</pre>
+      <figcaption id="view-caption">Illustration: all the server ever holds.</figcaption>
+    </figure>
+  </section>
+
+  <section id="about" class="band">
+    <div class="wrap split">
+      <h2>About VaultX</h2>
+      <p>VaultX started as a “Data Encrypt and Decrypt Tool”, a first cybersecurity project by G. Ganesh, R. Nithin and M. Siri. It is now a secure way to hand a file to someone without trusting the service in the middle.</p>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Choose</h3><p>Pick a file, how long the link lives and how many downloads it allows.</p></li>
+      <li><h3>Lock</h3><p>Your browser makes a fresh AES-256 key and encrypts the file and its name.</p></li>
+      <li><h3>Share</h3><p>Send the link. The key sits after the #, which browsers never send to the server.</p></li>
+      <li><h3>Watch</h3><p>See within seconds when it is opened or downloaded, and cancel it any time.</p></li>
+    </ol>
+  </section>
+
+  <section id="security" class="wrap section">
+    <h2>Security features</h2>
+    <dl class="ledger">
+      <div><dt>End to end</dt><dd>AES-256-GCM in your browser. The server stores ciphertext and never has the key.</dd></div>
+      <div><dt>Passphrase</dt><dd>Optional second lock, so a leaked link alone opens nothing.</dd></div>
+      <div><dt>Self-destruct</dt><dd>Expired, cancelled or used-up links have their data deleted.</dd></div>
+      <div><dt>Tamper check</dt><dd>A changed byte makes decryption fail, so nothing altered is saved.</dd></div>
+      <div><dt>Accounts</dt><dd>bcrypt password hashing, temporary lockouts and single-use recovery links.</dd></div>
+      <div><dt>No sign-up to receive</dt><dd>Only the sender needs an account.</dd></div>
+    </dl>
+    <p class="hint">Limits worth knowing: anyone who gets the whole link can open the file unless you add a passphrase. Lose the link and the file cannot be recovered. The server still sees file sizes and times.</p>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <h2>Use it for</h2>
+      <ul class="plain-list">
+        <li>ID scans and forms you do not want sitting in a chat history.</li>
+        <li>Project work you want to hand over once.</li>
+        <li>Anything that should stop being available tomorrow.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>VaultX · G. Ganesh, R. Nithin, M. Siri</p>
+    <p><a href="{{ url_for('auth.login') }}">Log in</a> · <a href="{{ url_for('recovery.recover_account') }}">Recover account</a></p>
+  </div>
+</footer>
+{% endblock %}
